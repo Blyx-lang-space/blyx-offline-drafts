@@ -2,7 +2,7 @@
   "name": "blyx-offline-drafts",
   "displayName": "Offline Drafts for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged.",
   "license": "MIT",
   "engines": {

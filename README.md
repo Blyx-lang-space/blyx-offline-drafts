@@ -1,10 +1,12 @@
 # Offline Drafts
 
-![Package logo](vendor/offline_drafts/assets/logo.png)
+![Palm cockatoo](vendor/offline_drafts/assets/logo.png)
 
 Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Palm cockatoo.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo offline_drafts@0.1.1
+nest demo offline_drafts@0.1.2
 blyxc native-run offline_drafts-demo/main.blyx
 ```
 
-Install with `nest add offline_drafts@0.1.1` and import `vendor::offline_drafts::offline_drafts`.
+Install with `nest add offline_drafts@0.1.2` and import `vendor::offline_drafts::offline_drafts`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
