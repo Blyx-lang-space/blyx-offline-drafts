@@ -1,0 +1,27 @@
+{
+  "offline_drafts_start": {
+    "prefix": "offline_drafts_start",
+    "body": "offline_drafts_start()",
+    "description": "Offline Drafts \u00b7 Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged."
+  },
+  "offline_drafts_step": {
+    "prefix": "offline_drafts_step",
+    "body": "offline_drafts_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Offline Drafts \u00b7 Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged."
+  },
+  "offline_drafts_command": {
+    "prefix": "offline_drafts_command",
+    "body": "offline_drafts_command(${1:snapshot})",
+    "description": "Offline Drafts \u00b7 Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged."
+  },
+  "offline_drafts_replay": {
+    "prefix": "offline_drafts_replay",
+    "body": "offline_drafts_replay(${1:events}, ${2:values})",
+    "description": "Offline Drafts \u00b7 Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged."
+  },
+  "Import offline_drafts": {
+    "prefix": "use_offline_drafts",
+    "body": "use vendor::offline_drafts::offline_drafts;",
+    "description": "Import the installed Offline Drafts module"
+  }
+}

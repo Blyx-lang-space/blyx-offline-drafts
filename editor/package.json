@@ -1,0 +1,28 @@
+{
+  "name": "blyx-offline-drafts",
+  "displayName": "Offline Drafts for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/offline_drafts.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-offline-drafts.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
