@@ -1,0 +1,63 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use offline_drafts;
+
+pub fn offline_drafts_verify_install() -> i64 {
+    let mut state = offline_drafts_start();
+    state = offline_drafts_step(state, "edit", 3.0);
+    if (offline_drafts_command(state)) != "cache_revision" { return 1; }
+    state = offline_drafts_step(state, "online", 0.0);
+    if (offline_drafts_command(state)) != "upload_revision" { return 2; }
+    state = offline_drafts_step(state, "edit", 4.0);
+    if (offline_drafts_command(state)) != "replace_local" { return 3; }
+    state = offline_drafts_step(state, "ack", 3.0);
+    if (offline_drafts_command(state)) != "reject" { return 4; }
+    state = offline_drafts_step(state, "online", 0.0);
+    if (offline_drafts_command(state)) != "upload_revision" { return 5; }
+    state = offline_drafts_step(state, "ack", 4.0);
+    if (offline_drafts_command(state)) != "mark_synced" { return 6; }
+    if (len(offline_drafts_step([], "bad", 0.0))) != 0 { return 7; }
+    if (offline_drafts_command(offline_drafts_step(offline_drafts_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(offline_drafts_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "edit");
+    events = args_push(events, "online");
+    events = args_push(events, "edit");
+    events = args_push(events, "online");
+    events = args_push(events, "ack");
+    if (offline_drafts_command(offline_drafts_replay(events, [3, 0, 4, 0, 4]))) != "mark_synced" { return 10; }
+    let branch_0 = offline_drafts_step([0, 0, 0], "edit", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && offline_drafts_command(branch_0) == "cache_revision") != true { return 11; }
+    let branch_1 = offline_drafts_step([1, 0, 0], "edit", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && offline_drafts_command(branch_1) == "replace_local") != true { return 12; }
+    let branch_2 = offline_drafts_step([1, 0, 0], "online", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && offline_drafts_command(branch_2) == "upload_revision") != true { return 13; }
+    let branch_3 = offline_drafts_step([2, 0, 0], "edit", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && offline_drafts_command(branch_3) == "replace_local") != true { return 14; }
+    let branch_4 = offline_drafts_step([2, 0, 0], "ack", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && offline_drafts_command(branch_4) == "mark_synced") != true { return 15; }
+    let branch_5 = offline_drafts_step([3, 0, 0], "edit", 1.0);
+    if (at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && offline_drafts_command(branch_5) == "cache_revision") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn offline_drafts_check_name(code: i64) -> str {
+    if code == 1 { return "edit 3.0: cache_revision"; }
+    if code == 2 { return "online 0.0: upload_revision"; }
+    if code == 3 { return "edit 4.0: replace_local"; }
+    if code == 4 { return "ack 3.0: reject"; }
+    if code == 5 { return "online 0.0: upload_revision"; }
+    if code == 6 { return "ack 4.0: mark_synced"; }
+    if code == 7 { return "len(offline_drafts_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "offline_drafts_command(offline_drafts_step(offline_drafts_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(offline_drafts_replay(args_new(), [1]))"; }
+    if code == 10 { return "offline_drafts_command(offline_drafts_replay(events, [3, 0, 4, 0, 4]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && offline_drafts_command(branch_0) == \"cache_revision\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && offline_drafts_command(branch_1) == \"replace_local\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && offline_drafts_command(branch_2) == \"upload_revision\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && offline_drafts_command(branch_3) == \"replace_local\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && offline_drafts_command(branch_4) == \"mark_synced\""; }
+    if code == 16 { return "at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && offline_drafts_command(branch_5) == \"cache_revision\""; }
+    ""
+}
