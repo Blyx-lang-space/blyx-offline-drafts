@@ -1,0 +1,13 @@
+use std::cli;
+use offline_drafts;
+use batch;
+
+fn main() {
+    let first = offline_drafts_replay_chunk(offline_drafts_start(), args_push(args_push(args_new(), "edit"), "unrecognized"), [3.0, 0]);
+    let checkpoint = offline_drafts_resume(first);
+    let tail = offline_drafts_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "online"), "edit"), "online"), "ack"), [0.0, 4.0, 0.0, 4.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(offline_drafts_command(checkpoint));
+    println!(offline_drafts_command(offline_drafts_resume(tail)));
+}

@@ -1,0 +1,23 @@
+use std::cli;
+use offline_drafts;
+use batch;
+
+fn main() {
+    let first = offline_drafts_replay_chunk(offline_drafts_start(), args_push(args_push(args_new(), "edit"), "unrecognized"), [3.0, 0]);
+    let checkpoint = offline_drafts_resume(first);
+    let tail = offline_drafts_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "online"), "edit"), "online"), "ack"), [0.0, 4.0, 0.0, 4.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || offline_drafts_command(checkpoint) != "cache_revision" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = offline_drafts_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "edit"), "online"), "edit"), "online"), "ack"), [3.0, 0.0, 4.0, 0.0, 4.0]);
+    let recovered = offline_drafts_resume(tail);
+    if len(recovered) != 3 || offline_drafts_command(recovered) != "mark_synced" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = offline_drafts_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || offline_drafts_command(offline_drafts_resume(empty)) != "cache_revision" { process_exit(5); }
+    if at(offline_drafts_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(offline_drafts_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(offline_drafts_resume([0, 0, -1, 0, 0])) != 0 || len(offline_drafts_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = offline_drafts_replay_chunk(offline_drafts_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
