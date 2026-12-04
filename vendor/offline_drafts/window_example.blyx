@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use offline_drafts;
+
+fn main() {
+    let initial = offline_drafts_cursor();
+    let first = offline_drafts_replay_window(initial, 0, args_push(args_new(), "edit"), [3.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "edit"), "online"), "edit"), "online"), "ack");
+    let values = [3.0, 0.0, 4.0, 0.0, 4.0];
+    let finished = offline_drafts_replay_window(first, 0, remaining, values);
+    let repeated = offline_drafts_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(offline_drafts_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
